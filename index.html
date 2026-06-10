@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhona Joy Koome — Fintech Content Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --ink:     #0A0F1E;
+    --teal:    #007A6E;
+    --teal-d:  #00524A;
+    --teal-l:  #A8D8D3;
+    --teal-bg: #EAF4F3;
+    --amber:   #C25A00;
+    --amber-bg:#FFF4E8;
+    --slate:   #4A5568;
+    --rule:    #DDE5E3;
+    --paper:   #F8FAF9;
+    --white:   #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 52px;
+    border-bottom: 1px solid rgba(168,216,211,0.15);
+  }
+  .nav-mark {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--teal-l);
+    letter-spacing: 0.1em;
+  }
+  .nav-links { display: flex; gap: 1.8rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.45); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.05em;
+    font-weight: 500; transition: color 0.18s;
+  }
+  .nav-links a:hover { color: var(--teal-l); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 4.5rem 2rem 3.5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: 0; top: 0;
+    width: 38%; height: 100%;
+    background: linear-gradient(135deg, transparent 30%, rgba(0,122,110,0.1));
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--teal-l);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height: 1.08; color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic; color: var(--teal-l);
+  }
+  .hero-role {
+    font-size: 1rem; color: rgba(168,216,211,0.8);
+    font-weight: 400; margin-bottom: 1.2rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-bio {
+    font-size: 0.9rem; color: rgba(255,255,255,0.45);
+    max-width: 560px; line-height: 1.75;
+    margin-bottom: 1.8rem;
+  }
+  .hero-contact {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .contact-chip {
+    background: rgba(168,216,211,0.1);
+    border: 1px solid rgba(168,216,211,0.2);
+    color: var(--teal-l);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; padding: 0.28rem 0.7rem;
+    border-radius: 2px; letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.18s;
+  }
+  .contact-chip:hover { background: rgba(168,216,211,0.18); }
+
+  /* ── CREDS STRIP ── */
+  .creds {
+    background: var(--teal-d);
+    border-bottom: 1px solid rgba(0,0,0,0.12);
+  }
+  .creds-inner {
+    max-width: 1080px; margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .cred {
+    padding: 1.2rem 1rem;
+    border-right: 1px solid rgba(168,216,211,0.15);
+  }
+  .cred:last-child { border-right: none; }
+  .cred-role { font-size: 0.8rem; font-weight: 600; color: #fff; margin-bottom: 0.2rem; }
+  .cred-org  { font-size: 0.75rem; color: var(--teal-l); margin-bottom: 0.15rem; }
+  .cred-desc { font-size: 0.68rem; color: rgba(255,255,255,0.4); }
+
+  /* ── SECTION WRAPPER ── */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+
+  .section { padding: 4rem 0; }
+  .section + .section { border-top: 1px solid var(--rule); }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; color: var(--teal);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .section-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    color: var(--ink); margin-bottom: 2.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--teal-l);
+  }
+
+  /* ── WHY ── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .why-card {
+    background: var(--white);
+    padding: 1.6rem;
+  }
+  .why-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+  .why-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--ink); }
+  .why-desc  { font-size: 0.85rem; color: var(--slate); line-height: 1.7; }
+
+  /* ── PROPOSAL NOTICE ── */
+  .proposal-notice {
+    border-left: 4px solid var(--amber);
+    background: var(--amber-bg);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .proposal-notice strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    color: var(--amber); text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  .proposal-notice p { font-size: 0.87rem; color: #5C3A00; line-height: 1.65; }
+
+  /* ── ARTICLE CARDS ── */
+  .article {
+    border: 1px solid var(--rule);
+    background: var(--white);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .article-top {
+    display: grid; grid-template-columns: 56px 1fr;
+  }
+  .article-num {
+    background: var(--teal-d);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; color: var(--teal-l);
+    min-height: 90px;
+  }
+  .article-meta { padding: 1rem 1.2rem 0.8rem; }
+  .article-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--teal);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .article-title { font-weight: 600; font-size: 1rem; color: var(--ink); margin-bottom: 0.25rem; line-height: 1.35; }
+  .article-deck  { font-size: 0.82rem; color: var(--slate); font-style: italic; }
+
+  .article-body {
+    padding: 0 1.2rem 1.2rem 72px;
+    display: none;
+  }
+  .article-body.open { display: block; }
+  .article-body p { font-size: 0.9rem; color: #333; line-height: 1.8; margin-bottom: 0.9rem; }
+  .article-body h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--teal-d); margin: 1rem 0 0.4rem;
+  }
+  .toggle-btn {
+    background: none; border: 1px solid var(--teal);
+    color: var(--teal); font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; padding: 0.3rem 0.8rem;
+    cursor: pointer; margin: 0.5rem 0 0;
+    letter-spacing: 0.05em; transition: all 0.18s;
+    display: block;
+  }
+  .toggle-btn:hover { background: var(--teal); color: #fff; }
+
+  /* ── VIDEO SCRIPTS ── */
+  .script {
+    border: 1px solid var(--rule);
+    background: var(--white);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .script-head {
+    background: var(--ink);
+    padding: 0.9rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+  }
+  .script-title { font-weight: 600; font-size: 0.95rem; color: #fff; }
+  .script-meta  { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--teal-l); white-space: nowrap; }
+  .script-hook {
+    background: var(--teal-d);
+    padding: 0.9rem 1.2rem;
+  }
+  .hook-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; color: var(--teal-l);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .hook-text { font-weight: 600; font-size: 0.92rem; color: #fff; line-height: 1.5; }
+
+  .script-lines { padding: 0; }
+  .script-line {
+    display: grid; grid-template-columns: 52px 1fr;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .script-line:last-child { border-bottom: none; }
+  .line-ts {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--teal);
+    padding: 0.65rem 0.8rem; font-weight: 500;
+    display: flex; align-items: center;
+    border-right: 1px dashed var(--rule);
+  }
+  .line-copy {
+    font-size: 0.87rem; color: #333;
+    padding: 0.65rem 1rem; line-height: 1.6;
+  }
+
+  /* ── PODCAST ── */
+  .podcast-wrap {
+    background: var(--ink);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .pod-left  { padding: 2rem; border-right: 1px solid rgba(168,216,211,0.12); }
+  .pod-right { padding: 2rem; }
+  .pod-name  {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; color: #fff; margin-bottom: 0.6rem;
+  }
+  .pod-desc  { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.75; margin-bottom: 0.8rem; }
+  .pod-eps-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; color: var(--teal-l);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .pod-ep {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    font-size: 0.83rem; color: rgba(255,255,255,0.55);
+    padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    line-height: 1.5;
+  }
+  .pod-ep:last-child { border-bottom: none; }
+  .pod-ep::before { content: '→'; color: var(--teal-l); flex-shrink: 0; font-size: 0.78rem; padding-top: 0.1rem; }
+
+  /* ── CTA ── */
+  .cta-band {
+    background: var(--teal-d);
+    text-align: center;
+    padding: 3.5rem 2rem;
+  }
+  .cta-band h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    color: #fff; margin-bottom: 0.5rem;
+  }
+  .cta-band p { color: var(--teal-l); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .cta-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem; letter-spacing: 0.06em;
+    padding: 0.65rem 1.5rem; text-decoration: none;
+    border-radius: 2px; transition: opacity 0.18s;
+    display: inline-block;
+  }
+  .btn-solid { background: var(--teal-l); color: var(--teal-d); font-weight: 600; }
+  .btn-ghost { border: 1px solid rgba(168,216,211,0.4); color: var(--teal-l); }
+  .btn:hover { opacity: 0.82; }
+
+  footer {
+    background: var(--ink);
+    text-align: center; padding: 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 760px) {
+    .creds-inner { grid-template-columns: repeat(2,1fr); }
+    .cred:nth-child(2n) { border-right: none; }
+    .cred:nth-child(5) { grid-column: 1/-1; border-right: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .podcast-wrap { grid-template-columns: 1fr; }
+    .pod-left { border-right: none; border-bottom: 1px solid rgba(168,216,211,0.12); }
+    .article-body { padding-left: 1.2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-mark">rhonajoy.portfolio</span>
+  <div class="nav-links">
+    <a href="#why">About</a>
+    <a href="#writing">Writing</a>
+    <a href="#video">Video</a>
+    <a href="#podcast">Podcast</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Content Portfolio — PayKit Application 2026</p>
+    <h1 class="hero-name">Rhona Joy<br><em>Koome.</em></h1>
+    <p class="hero-role">Fintech Content Creator &amp; Payments Specialist</p>
+    <p class="hero-bio">I have built payment systems at Tala, Tanda Africa, and Kiota Pay. I help fintechs get CBK-licensed at Red Ant International. I have been explaining all of it publicly since 2023 via Global Tech Sailors. I do not write about payments from the outside — I write from inside the systems that power them.</p>
+    <div class="hero-contact">
+      <a class="contact-chip" href="mailto:rhonajoy8@gmail.com">rhonajoy8@gmail.com</a>
+      <a class="contact-chip" href="https://linkedin.com/in/koome-rhonajoy" target="_blank">linkedin.com/in/koome-rhonajoy</a>
+      <a class="contact-chip" href="https://tiktok.com/@globaltechsailors" target="_blank">@globaltechsailors</a>
+      <span class="contact-chip">Nairobi, Kenya</span>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS STRIP -->
+<div class="creds">
+  <div class="creds-inner">
+    <div class="cred">
+      <div class="cred-role">Software Engineer</div>
+      <div class="cred-org">Tala</div>
+      <div class="cred-desc">Consumer lending &amp; credit scoring</div>
+    </div>
+    <div class="cred">
+      <div class="cred-role">Software Engineer</div>
+      <div class="cred-org">Tanda Africa</div>
+      <div class="cred-desc">Earned wage access &amp; payroll</div>
+    </div>
+    <div class="cred">
+      <div class="cred-role">Software Engineer</div>
+      <div class="cred-org">Kiota Pay</div>
+      <div class="cred-desc">B2B payments &amp; collections</div>
+    </div>
+    <div class="cred">
+      <div class="cred-role">Tech Operations</div>
+      <div class="cred-org">Red Ant International</div>
+      <div class="cred-desc">CBK licensing for fintechs</div>
+    </div>
+    <div class="cred">
+      <div class="cred-role">Co-host &amp; Co-founder</div>
+      <div class="cred-org">Global Tech Sailors</div>
+      <div class="cred-desc">Fintech podcast + TikTok, 2023–</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<div style="background: var(--white); border-top: 1px solid var(--rule);">
+<div class="wrap">
+<div class="section" id="why">
+  <p class="eyebrow">Why This Portfolio</p>
+  <h2 class="section-heading">Fintech from the inside out</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏗️</div>
+      <div class="why-title">I've built what I explain</div>
+      <div class="why-desc">Three fintech engineering roles covering mobile money APIs, payment rails, and wallet integrations. When I explain how a payout works, I am drawing from code I have actually written.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📋</div>
+      <div class="why-title">I understand the regulatory layer</div>
+      <div class="why-desc">Working at Red Ant International means I understand CBK licensing, compliance frameworks, and what it takes to operate as a regulated payments entity in Kenya.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎙️</div>
+      <div class="why-title">Translating since 2023</div>
+      <div class="why-desc">Global Tech Sailors is consistent proof I can take complex payment topics and make them engaging for a broad audience across podcast and short-form video.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- WRITING SAMPLES -->
+<div style="background: var(--paper); border-top: 1px solid var(--rule);">
+<div class="wrap">
+<div class="section" id="writing">
+  <p class="eyebrow">Writing Samples</p>
+  <h2 class="section-heading">Long-form &amp; Explainer Content</h2>
+
+  <div class="proposal-notice">
+    <strong>Proposed Content Samples</strong>
+    <p>The following are original content samples created specifically for this application, demonstrating the style, depth, and domain knowledge I would bring to PayKit's content. These are not previously published pieces — they are a proposal of what I could create as part of your team.</p>
+  </div>
+
+  <!-- Article 01 -->
+  <div class="article">
+    <div class="article-top">
+      <div class="article-num">01</div>
+      <div class="article-meta">
+        <div class="article-tag">Explainer · Developer Audience</div>
+        <div class="article-title">How Mobile Money APIs Actually Work (And Why They're Harder Than You Think)</div>
+        <div class="article-deck">A practical guide to integrating M-Pesa, Airtel Money, and T-Kash — from someone who has done it across three fintech companies.</div>
+      </div>
+    </div>
+    <div class="article-body" id="a1">
+      <h4>Callbacks are not guaranteed — build for failure first</h4>
+      <p>Every mobile money API in East Africa uses a callback model. In practice, callbacks fail, arrive late, or arrive twice. Implement idempotency keys, build a reconciliation job that polls independently, and treat every pending transaction as unresolved until confirmed from both sides.</p>
+      <h4>The sandbox lies</h4>
+      <p>Sandbox environments behave differently from production in ways that matter: phone number validation, failure scenarios, and timeout behaviours. Test with small real transactions as early as your compliance setup allows.</p>
+      <h4>Float management is an engineering problem</h4>
+      <p>If you are building payouts at scale, you will run out of float in a provider account at 2am on a payday Friday. Build float monitoring in, set alerts before critical thresholds, and design your queue to route around constrained providers. This is the operational reality that unified platforms like PayKit solve at the infrastructure level.</p>
+      <button class="toggle-btn" onclick="toggle('a1', this)">Collapse ↑</button>
+    </div>
+    <div style="padding: 0 1.2rem 1rem 72px;" id="a1-btn-wrap">
+      <button class="toggle-btn" onclick="toggle('a1', this)" id="a1-open">Read article ↓</button>
+    </div>
+  </div>
+
+  <!-- Article 02 -->
+  <div class="article">
+    <div class="article-top">
+      <div class="article-num">02</div>
+      <div class="article-meta">
+        <div class="article-tag">Thought Leadership · Business Audience</div>
+        <div class="article-title">Why Your Business Is Losing Money Between the Wallet and the Bank Account</div>
+        <div class="article-deck">The hidden cost of fragmented payment infrastructure — and what unified platforms change for growing businesses.</div>
+      </div>
+    </div>
+    <div class="article-body" id="a2">
+      <h4>The reconciliation tax</h4>
+      <p>A business processing KES 5M a month across M-Pesa, bank transfers, and card payments might spend 15–20 hours a month just reconciling those records. That is data entry work made necessary by systems that were not designed to communicate.</p>
+      <h4>What changes with unified infrastructure</h4>
+      <p>A single ledger across all channels, updated in real time. Outbound payments that route intelligently based on cost, speed, or counterparty preference. Float visibility across providers without logging into four dashboards. For growing businesses, this is the foundation that makes scaling possible without scaling back-office headcount proportionally.</p>
+      <button class="toggle-btn" onclick="toggle('a2', this)">Collapse ↑</button>
+    </div>
+    <div style="padding: 0 1.2rem 1rem 72px;" id="a2-btn-wrap">
+      <button class="toggle-btn" onclick="toggle('a2', this)" id="a2-open">Read article ↓</button>
+    </div>
+  </div>
+
+  <!-- Article 03 -->
+  <div class="article">
+    <div class="article-top">
+      <div class="article-num">03</div>
+      <div class="article-meta">
+        <div class="article-tag">Regulatory Explainer · General Audience</div>
+        <div class="article-title">What CBK Licensing Actually Means for Your Fintech (Plain English)</div>
+        <div class="article-deck">The difference between a PSP license and an EMI license — and why it matters for your payment integrations.</div>
+      </div>
+    </div>
+    <div class="article-body" id="a3">
+      <h4>PSP vs EMI — what each actually covers</h4>
+      <p>A PSP license covers facilitating payments between third parties. An EMI license is required if you want to hold customer balances. The difference comes with significantly higher capital requirements and compliance obligations because you are now custodying customer money.</p>
+      <h4>Why this matters for integrations</h4>
+      <p>When choosing a payments infrastructure partner, their license tier determines what they can legally do with your funds. Understanding this is the difference between a partnership that scales and one that creates regulatory exposure. At Red Ant International, I work with fintechs navigating exactly this — and clear content explaining it is genuinely needed in this market.</p>
+      <button class="toggle-btn" onclick="toggle('a3', this)">Collapse ↑</button>
+    </div>
+    <div style="padding: 0 1.2rem 1rem 72px;" id="a3-btn-wrap">
+      <button class="toggle-btn" onclick="toggle('a3', this)" id="a3-open">Read article ↓</button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- VIDEO SCRIPTS -->
+<div style="background: var(--white); border-top: 1px solid var(--rule);">
+<div class="wrap">
+<div class="section" id="video">
+  <p class="eyebrow">TikTok / Short-form Video</p>
+  <h2 class="section-heading">Video Scripts &amp; Content Concepts</h2>
+
+  <div class="proposal-notice">
+    <strong>Proposed Content Samples</strong>
+    <p>The following are original content samples created specifically for this application, demonstrating the style, depth, and domain knowledge I would bring to PayKit's content. These are not previously published pieces — they are a proposal of what I could create as part of your team.</p>
+  </div>
+
+  <!-- Script 1 -->
+  <div class="script">
+    <div class="script-head">
+      <div class="script-title">Why your M-Pesa payment is "processing" for 3 minutes</div>
+      <div class="script-meta">⏱ 45 sec · Educational · Hook-first</div>
+    </div>
+    <div class="script-hook">
+      <div class="hook-label">Hook (0–3s)</div>
+      <div class="hook-text">You have sent M-Pesa and it says processing. Here is what is actually happening in those 3 minutes.</div>
+    </div>
+    <div class="script-lines">
+      <div class="script-line"><span class="line-ts">0:03</span><span class="line-copy">Phone sends a request to Safaricom STK push service.</span></div>
+      <div class="script-line"><span class="line-ts">0:08</span><span class="line-copy">Safaricom validates PIN, checks the balance, and queues the transaction. Milliseconds.</span></div>
+      <div class="script-line"><span class="line-ts">0:14</span><span class="line-copy">Merchant system waits for a callback — a signal from Safaricom that money has moved.</span></div>
+      <div class="script-line"><span class="line-ts">0:22</span><span class="line-copy">If that callback is slow — network congestion, server load, timeout — you are stuck on "processing" even though the money has already left your account.</span></div>
+      <div class="script-line"><span class="line-ts">0:32</span><span class="line-copy">This is why good payment platforms have a reconciliation layer — they confirm independently, not just by waiting for the callback.</span></div>
+      <div class="script-line"><span class="line-ts">0:42</span><span class="line-copy">CTA: Follow for more on how payments actually work. 🔁</span></div>
+    </div>
+  </div>
+
+  <!-- Script 2 -->
+  <div class="script">
+    <div class="script-head">
+      <div class="script-title">3 reasons African businesses still lose money on payouts</div>
+      <div class="script-meta">⏱ 38 sec · Business audience · List format</div>
+    </div>
+    <div class="script-hook">
+      <div class="hook-label">Hook (0–3s)</div>
+      <div class="hook-text">You think you are paying your suppliers. Here is how money leaks out before it arrives.</div>
+    </div>
+    <div class="script-lines">
+      <div class="script-line"><span class="line-ts">0:03</span><span class="line-copy">Wrong channel routing — sending bank transfers to mobile money users creates delays, failures, and manual retries.</span></div>
+      <div class="script-line"><span class="line-ts">0:13</span><span class="line-copy">Float gaps — bulk payout queued at 5pm Friday, float runs dry at 300 transactions. The rest fail silently.</span></div>
+      <div class="script-line"><span class="line-ts">0:22</span><span class="line-copy">No reconciliation — you do not know which payments failed until a supplier calls Monday morning.</span></div>
+      <div class="script-line"><span class="line-ts">0:30</span><span class="line-copy">Unified payment infrastructure solves all three. One payout, intelligent routing, real-time status.</span></div>
+    </div>
+  </div>
+
+  <!-- Script 3 -->
+  <div class="script">
+    <div class="script-head">
+      <div class="script-title">What "float" means in payments (and why it matters)</div>
+      <div class="script-meta">⏱ 40 sec · Educational · Definition + example</div>
+    </div>
+    <div class="script-hook">
+      <div class="hook-label">Hook (0–3s)</div>
+      <div class="hook-text">Every payment platform is managing something called float. Here is what it is and why it affects your payouts.</div>
+    </div>
+    <div class="script-lines">
+      <div class="script-line"><span class="line-ts">0:04</span><span class="line-copy">Float is the pool of pre-funded money a platform keeps with each provider — ready to move on your behalf instantly.</span></div>
+      <div class="script-line"><span class="line-ts">0:14</span><span class="line-copy">Think of it like a water tank. Every payout draws from it. If it runs dry during your salary run — payments queue.</span></div>
+      <div class="script-line"><span class="line-ts">0:24</span><span class="line-copy">A well-run platform monitors float in real time, auto-tops up, and routes to the provider with the most headroom.</span></div>
+      <div class="script-line"><span class="line-ts">0:35</span><span class="line-copy">CTA: Save this if you are building or running a payments business. 💾</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- PODCAST -->
+<div style="background: var(--paper); border-top: 1px solid var(--rule);">
+<div class="wrap">
+<div class="section" id="podcast">
+  <p class="eyebrow">Podcast &amp; Community</p>
+  <h2 class="section-heading">Global Tech Sailors — Since 2023</h2>
+  <div class="podcast-wrap">
+    <div class="pod-left">
+      <div class="pod-name">Global Tech Sailors</div>
+      <p class="pod-desc">A podcast and content platform co-founded in 2023, covering tech careers, fintech, software engineering, and the African tech ecosystem.</p>
+      <p class="pod-desc">I produce TikTok content for the channel covering fintech explainers, career development, and developer interview prep — growing an engaged, technically-literate audience from zero to <strong style="color:var(--teal-l)">9,000+ followers</strong>.</p>
+    </div>
+    <div class="pod-right">
+      <div class="pod-eps-label">Real Episode Topics</div>
+      <div class="pod-ep">Is A Tech Degree Necessary in 2026? ft. Njeri Ngaruiya</div>
+      <div class="pod-ep">Breaking Into Series: DevOps with Joseph Njogu</div>
+      <div class="pod-ep">In-Demand Tech Jobs For 2025 — No Coding Required</div>
+      <div class="pod-ep">Life After Google: How Ken Murerwa Built His Career</div>
+      <div class="pod-ep">How to Break into Blockchain Engineering with Martin Ndeto</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>Ready to build PayKit's content engine.</h2>
+  <p>Domain depth. Audience instinct. Consistent output across writing, video, and podcast formats.</p>
+  <div class="cta-links">
+    <a class="btn btn-solid" href="mailto:rhonajoy8@gmail.com">Get in touch</a>
+    <a class="btn btn-ghost" href="https://tiktok.com/@globaltechsailors" target="_blank">@globaltechsailors ↗</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/koome-rhonajoy" target="_blank">LinkedIn ↗</a>
+  </div>
+</div>
+
+<footer>rhonajoy koome · fintech content portfolio · paykit application · 2026</footer>
+
+<script>
+  function toggle(id, btn) {
+    const body = document.getElementById(id);
+    const openBtn = document.getElementById(id + '-open');
+    const isOpen = body.classList.contains('open');
+    if (isOpen) {
+      body.classList.remove('open');
+      // show the open button again
+      const wrap = document.getElementById(id + '-btn-wrap');
+      if (wrap) wrap.style.display = '';
+    } else {
+      body.classList.add('open');
+      // hide the standalone open button
+      const wrap = document.getElementById(id + '-btn-wrap');
+      if (wrap) wrap.style.display = 'none';
+    }
+  }
+
+  // hide the collapse button initially (it's inside article-body which is hidden)
+  // just ensure open btns are visible on load — nothing to do, they're shown by default
+</script>
+</body>
+</html>
